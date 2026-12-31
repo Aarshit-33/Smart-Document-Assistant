@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-label="First the file is read: its text is taken out, cut into chunks, turned into numbers that describe the meaning, and stored in FAISS. Then you ask a question: the 4 closest chunks are found and Mistral 7B writes an answer from them." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>First the file is read: its text is taken out, cut into chunks, turned into numbers that describe the meaning, and stored in FAISS. Then you ask a question: the 4 closest chunks are found and Mistral 7B writes an answer from them.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10312b"/></marker><marker id="m" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 6L12 0M0 6H12M0 6L12 12" fill="none" stroke="#10312b" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="470" rx="12" fill="#fff"/>
+<text x="24" y="40" font-size="19" font-weight="700" fill="#10312b">First: read the document</text>
+<rect x="24" y="60" width="200" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="40" y="90" font-size="19" font-weight="700" fill="#10312b">Your file</text>
+<text x="40" y="112" font-size="15" font-weight="600" fill="#a34a00">Gradio upload</text>
+<text x="40" y="138" font-size="15" fill="#10312b">One PDF, DOCX</text>
+<text x="40" y="158" font-size="15" fill="#10312b">or PPTX file.</text>
+<rect x="272" y="60" width="200" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="288" y="90" font-size="19" font-weight="700" fill="#10312b">Take out the text</text>
+<text x="288" y="112" font-size="15" font-weight="600" fill="#a34a00">PyPDF2, python-docx</text>
+<text x="288" y="138" font-size="15" fill="#10312b">One reader for each</text>
+<text x="288" y="158" font-size="15" fill="#10312b">file type.</text>
+<rect x="520" y="60" width="200" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="536" y="90" font-size="19" font-weight="700" fill="#10312b">Cut into chunks</text>
+<text x="536" y="112" font-size="15" font-weight="600" fill="#a34a00">LangChain</text>
+<text x="536" y="138" font-size="15" fill="#10312b">About 512 characters,</text>
+<text x="536" y="158" font-size="15" fill="#10312b">with a small overlap.</text>
+<rect x="768" y="60" width="208" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="784" y="90" font-size="19" font-weight="700" fill="#10312b">Compare meaning</text>
+<text x="784" y="112" font-size="15" font-weight="600" fill="#a34a00">all-mpnet-base-v2</text>
+<text x="784" y="138" font-size="15" fill="#10312b">Each chunk becomes a</text>
+<text x="784" y="158" font-size="15" fill="#10312b">list of numbers.</text>
+<path d="M224 128H266" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M472 128H514" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 128H762" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M872 196V276" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<text x="24" y="262" font-size="19" font-weight="700" fill="#10312b">Then: ask about it</text>
+<rect x="24" y="282" width="200" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="40" y="312" font-size="19" font-weight="700" fill="#10312b">Your question</text>
+<text x="40" y="334" font-size="15" font-weight="600" fill="#a34a00">Gradio chat</text>
+<text x="40" y="360" font-size="15" fill="#10312b">For example: “Which</text>
+<text x="40" y="380" font-size="15" fill="#10312b">method did they use?”</text>
+<rect x="272" y="282" width="200" height="136" rx="10" fill="#0f5c4d" stroke="#0f5c4d" stroke-width="2"/>
+<text x="288" y="312" font-size="19" font-weight="700" fill="#fff">Mistral 7B</text>
+<text x="288" y="334" font-size="15" font-weight="600" fill="#ffd08a">runs on the Colab GPU</text>
+<text x="288" y="360" font-size="15" fill="#fff">Is told to answer only</text>
+<text x="288" y="380" font-size="15" fill="#fff">from those chunks.</text>
+<rect x="520" y="282" width="200" height="136" rx="10" fill="#fff" stroke="#0f5c4d" stroke-width="2"/>
+<text x="536" y="312" font-size="19" font-weight="700" fill="#10312b">Find the best parts</text>
+<text x="536" y="334" font-size="15" font-weight="600" fill="#a34a00">LangChain</text>
+<text x="536" y="360" font-size="15" fill="#10312b">The 4 chunks closest</text>
+<text x="536" y="380" font-size="15" fill="#10312b">to your question.</text>
+<path d="M808 294v112a64 12 0 0 0 128 0v-112" fill="#0f5c4d"/><ellipse cx="872" cy="294" rx="64" ry="12" fill="#2f8573"/><text x="872" y="332" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">FAISS</text><text x="872" y="354" font-size="14" fill="#fff" text-anchor="middle">all chunks,</text>
+<text x="872" y="372" font-size="14" fill="#fff" text-anchor="middle">searchable</text>
+<text x="872" y="390" font-size="14" fill="#fff" text-anchor="middle">by meaning</text>
+<path d="M808 350H726" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M520 350H478" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M272 350H230" fill="none" stroke="#10312b" stroke-width="2" marker-end="url(#a)"/>
+<path d="M124 418V446H620V424" fill="none" stroke="#10312b" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<text x="372" y="438" font-size="14" fill="#4d645f" text-anchor="middle">question</text>
+<text x="248" y="341" font-size="12" fill="#4d645f" text-anchor="middle">answer</text>
+</svg>

@@ -1,56 +1,51 @@
-
 # Smart Document Assistant
 
-Smart Document Assistant provides an interface to interact with and extract information from various document types. It supports `.pptx`, `.pdf`, and `.docx` files and leverages advanced NLP techniques for document understanding.
+Upload a PDF, Word or PowerPoint file and ask questions about it. The assistant finds the parts of the file that matter and answers from them.
 
-## Dependencies
+We built it as FineTuners, a team of five, at the **MINeD Hackathon 2024**. The task was a chatbot for scientific documents.
 
-The dependencies for this project are installed using the following commands:
+![Your file is read, cut into chunks and stored in FAISS. When you ask a question, the 4 closest chunks are found and Mistral 7B writes an answer from them.](docs/how-it-works.svg)
 
-```bash
-# Install core libraries
-!pip install -q -U torch datasets transformers tensorflow langchain playwright html2text sentence_transformers faiss-cpu
-!pip install -q accelerate==0.21.0 peft==0.4.0 bitsandbytes==0.40.2 trl==0.4.7
-!pip install pypdf2 python-docx python-pptx gradio
-!playwright install
-!playwright install-deps
-```
+## How it works
 
-## Project Flow
+This way of working is called RAG (retrieval-augmented generation). A language model has never seen your file, so the assistant looks up the right parts first and hands them to the model together with your question.
 
-1. **Uploading File**
-   - Supports `.pptx`, `.pdf`, and `.docx` files.
-   - User-friendly file upload interface provided by Gradio.
+1. **Upload a file.** The file ending decides which reader is used.
+2. **Take out the text.** For PDFs, references in square brackets such as `[12]` are removed.
+3. **Cut it into chunks** of about 512 characters. Neighbouring chunks overlap a little, so fewer sentences get lost at a cut.
+4. **Store the chunks by meaning.** Each chunk becomes a list of numbers, called an embedding. Texts that mean similar things get similar numbers.
+5. **Ask a question.** FAISS finds the 4 chunks closest to it.
+6. **Get an answer.** Mistral 7B is told to use only those chunks.
 
-2. **Document-Type Detection**
-   - Identifies the document type based on the file extension.
+## Built with
 
-3. **Parsing**
-   - Calls specific parsers depending on the detected document type.
+| Job | Tool |
+|---|---|
+| Reading files | PyPDF2, python-docx, python-pptx |
+| Chunks and the steps between them | LangChain |
+| Embeddings | `all-mpnet-base-v2` from Sentence Transformers |
+| Search | FAISS |
+| Answers | Mistral 7B Instruct, made smaller (4-bit) so it fits on a free Colab GPU |
+| Upload and chat screens | Gradio |
 
-4. **Chunking**
-   - Uses Langchain's `split_text()` function to create chunks from the parsed document.
+## What is in this repo
 
-5. **Creating Embeddings and Storing in Vector Stores**
-   - Chunks are converted to embeddings using `HuggingFaceEmbeddings` and stored in a vector store using FAISS:
-     ```python
-     db = FAISS.from_texts(chunked_documents, HuggingFaceEmbeddings(model_name='sentence-transformers/all-mpnet-base-v2'))
-     retriever = db.as_retriever()
-     ```
+- [FineTuners_Code.ipynb](FineTuners_Code.ipynb): all the code, with the results of our own run
+- [FineTuners_Presentation.pdf](FineTuners_Presentation.pdf): the slides we showed, with the team
+- [FineTuners_documentation.pdf](FineTuners_documentation.pdf): the short description we handed in
 
-6. **Creating RAG Chain**
-   - Embeddings are used to create a RAG chain, interfacing with the Mistral 7B Large Language Model's API.
+## Running it today
 
-7. **Query Answering / Chat with Files**
-   - Gradio-based interface allows users to ask questions and receive answers based on the uploaded document.
+The notebook is from early 2024 and was made for Google Colab with a T4 GPU. **It does not run as it is with today's libraries.** It installs the newest LangChain, and newer versions have moved the parts it uses.
 
-## How to Run
+With `langchain==0.1.9` and `numpy<2`, the code that reads Word and PowerPoint files, cuts them up and stores them in FAISS still runs. The two AI models (embeddings and Mistral) have not been tested again since the hackathon.
 
-1. **Set Up Environment**
-   - Run the commands from the **Dependencies** section to install required libraries.
+## Limits
 
-2. **Run the Application**
-   - Execute the final notebook or script to start the application.
+- One file at a time.
+- Scanned pages don't work, because they are pictures and not text.
+- Tables are not supported.
+- Chat messages are answered one by one. It does not remember earlier questions.
+- The answer does not show which part of the file it came from.
 
-3. **Interact with the Interface**
-   - Use the Gradio interface to upload documents and ask questions.
+I later built on the same idea in [AI Quizzer](https://github.com/Aarshit-33/AI-Quizzer), which turns notes into quizzes, shows the matching part of your notes, and is [live](https://ai-quizzer-teal.vercel.app).
